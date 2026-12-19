@@ -1,0 +1,13 @@
+harnesses:
+  - name: pi
+  - name: claude
+  - name: codex
+  - name: agy
+session: isolated
+jobs: 4
+subagents:
+  max: 4
+output: .cache/sweep
+limits:
+  timeout: 30m
+  turns: 100

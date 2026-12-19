@@ -1,0 +1,17 @@
+name: Owner approval workflow check
+scope:
+  - examples/terminal/menu.mjs
+tags:
+  - example
+  - interactive
+instructions: |
+  Inspect `examples/terminal/menu.mjs` in read-only mode to confirm its options.
+  Before running the script, send an `ask` action with `kind: "approval"` to ask the owner for permission to run `node examples/terminal/menu.mjs`.
+  If the owner approves, run `node examples/terminal/menu.mjs`, press `1`, then press `q` to exit.
+  If the owner answers with a denial (for example, `no`), finish with `inconclusive` and record that approval was denied. An empty answer blocks the case.
+evidence:
+  - Result of the owner approval request
+  - Menu output and exit code 0 if approved, or denial summary if declined
+limits:
+  timeout: 5m
+  turns: 15

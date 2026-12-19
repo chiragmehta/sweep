@@ -1,0 +1,35 @@
+id: sweep
+intent: INTENT.md
+container:
+  caches:
+    pnpm: /var/cache/icy/pnpm
+dev:
+  repos:
+    - id: sweep
+      stage: working-tree
+      local:
+        path: .
+      remote:
+        url: https://github.com/chiragmehta/sweep.git
+        ref: refs/heads/main
+  packages:
+    apt:
+      - python3
+      - make
+      - g++
+  setup:
+    - id: install
+      argv: [pnpm, install, --frozen-lockfile]
+  tests:
+    check:
+      argv: [pnpm, run, check]
+    typecheck:
+      argv: [pnpm, run, typecheck]
+    unit:
+      argv: [pnpm, run, test]
+    build:
+      argv: [pnpm, run, build]
+    pack:
+      argv: [pnpm, run, pack:check]
+llm: {}
+pool: false

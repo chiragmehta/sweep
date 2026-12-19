@@ -1,0 +1,18 @@
+name: Review README commands against package.json
+scope:
+  - README.md
+  - package.json
+tags:
+  - example
+  - review
+instructions: |
+  Read `README.md` and `package.json` using read-only commands.
+  Compare the quick-start `pnpm` scripts in `README.md` with the scripts in `package.json`.
+  Do not modify any file.
+  Report whether all documented `pnpm` scripts exist in `package.json` and list any mismatch.
+evidence:
+  - List of scripts found in package.json
+  - Comparison of each quick-start command in README.md against package.json
+limits:
+  timeout: 3m
+  turns: 15

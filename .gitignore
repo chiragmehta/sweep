@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.cache/
+.temp/
+.tmp/
+.plans/
+*.tsbuildinfo
+icy.env
+.cluster/

@@ -1,0 +1,66 @@
+{
+  "name": "@chiragmehta/sweep",
+  "version": "0.1.0",
+  "description": "Standalone investigation runner that keeps native AI harnesses and terminal sessions alive across turns.",
+  "keywords": [
+    "agent",
+    "ai",
+    "claude",
+    "cli",
+    "codex",
+    "pty",
+    "terminal",
+    "testing"
+  ],
+  "homepage": "https://github.com/chiragmehta/sweep#readme",
+  "bugs": {
+    "url": "https://github.com/chiragmehta/sweep/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Chirag Mehta",
+    "url": "https://chir.ag"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chiragmehta/sweep.git"
+  },
+  "bin": {
+    "sweep": "./dist/apps/sweep/src/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/apps/sweep/src/index.d.ts",
+      "default": "./dist/apps/sweep/src/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test packages/*/tests/*.test.ts apps/*/tests/*.test.ts",
+    "check": "pnpm run typecheck && pnpm run test",
+    "pack:check": "pnpm pack --dry-run",
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm run check",
+    "sweep": "node apps/sweep/src/main.ts"
+  },
+  "dependencies": {
+    "@xterm/headless": "^6.0.0",
+    "node-pty": "^1.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

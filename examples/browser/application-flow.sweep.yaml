@@ -1,0 +1,27 @@
+name: Local browser application flow via external Playwright
+scope:
+  - examples/browser/application-flow.sweep.yaml
+  - Local loopback HTTP server started on 127.0.0.1 inside the scratch directory
+  - Independently provisioned Playwright or browser CLI in the local environment
+tags:
+  - example
+  - browser
+instructions: |
+  Sweep core does not bundle browser automation or Playwright.
+  Verify browser availability first: check whether Playwright (`playwright` or `npx playwright`) is already installed in the local environment without modifying repository dependencies or `package.json`.
+  If Playwright is not installed, finish with `inconclusive` and explain that an external Playwright installation is required.
+
+  If Playwright is available:
+  1. Write a small standalone Node.js HTTP server inside your scratch directory that binds to `127.0.0.1` on an ephemeral port (`0`), serves an HTML form (`/`), and handles form submission (`POST /submit`) with a confirmation page.
+  2. Start the server in a background `process` session (`session: "server"`) and read its printed `http://127.0.0.1:<port>/` URL.
+  3. Write a standalone Playwright script inside your scratch directory that opens the local URL in headless Chromium, verifies the page heading, fills and submits the form, and confirms the submitted message appears.
+  4. Run the Playwright script in a `process` session (`session: "browser"`).
+  5. Stop the local HTTP server (`Ctrl+C` or termination) and confirm no background server stays running.
+evidence:
+  - Check showing whether external Playwright is available
+  - Local loopback server URL (`http://127.0.0.1:<port>/`)
+  - Playwright run output confirming form submission and rendered confirmation text
+  - Confirmation that the loopback server stopped cleanly
+limits:
+  timeout: 5m
+  turns: 25

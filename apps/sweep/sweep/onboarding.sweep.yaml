@@ -1,0 +1,26 @@
+name: Onboarding init and list flow in a disposable directory
+scope:
+  - apps/sweep/src/main.ts
+  - apps/sweep/src/cli.ts
+  - Disposable temporary directory created inside the scratch directory
+tags:
+  - self
+  - onboarding
+  - cli
+instructions: |
+  Create a clean disposable directory inside your scratch directory (for example `<scratchDir>/onboarding-repo`).
+  Run `node apps/sweep/src/main.ts init --root <tempDir> --json` and verify:
+  1. Exit code is 0.
+  2. JSON `data.created` contains `sweep.config.yaml` and `sweep/example.sweep.yaml`, and `data.skipped` is empty.
+  Run `node apps/sweep/src/main.ts init --root <tempDir> --json` a second time and verify `data.created` is empty and both files appear in `data.skipped`.
+  Run `node apps/sweep/src/main.ts --list --root <tempDir> --json` from inside `<tempDir>` (or with `<tempDir>` as target) and verify:
+  1. Exit code is 0.
+  2. `data.cases` contains `sweep/example.sweep.yaml` with name `Example workspace check`.
+  Do not modify any tracked files in the main repository.
+evidence:
+  - "First `sweep init --json` output showing created files"
+  - "Second `sweep init --json` output showing skipped files"
+  - "Output from `sweep --list --json` listing `sweep/example.sweep.yaml`"
+limits:
+  timeout: 3m
+  turns: 15

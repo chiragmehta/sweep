@@ -1,0 +1,21 @@
+name: Terminal menu PTY usability check
+scope:
+  - examples/terminal/menu.mjs
+tags:
+  - self
+  - terminal
+  - pty
+instructions: |
+  Start `node examples/terminal/menu.mjs` in a `pty` session (`mode: "pty"`).
+  Verify that the initial output displays `Sweep Demo Menu`, options `1: Status`, `2: Info`, `q: Quit`, and the `> ` prompt.
+  Send `1` and verify that a `Status: OK` line and a new `> ` prompt appear.
+  Send `2` and verify that an `Info: Sweep terminal example` line and a new `> ` prompt appear.
+  Send an invalid key (`x`) and verify that `Unknown option: x. Choose 1, 2, or q.` prints and the prompt recovers.
+  Send `q` and verify that the menu prints `Goodbye.` and exits cleanly with exit code 0.
+evidence:
+  - "Initial PTY output showing the menu and `> ` prompt"
+  - "PTY observations for inputs `1`, `2`, and `x`"
+  - "Final PTY observation showing `Goodbye.` and `exitCode: 0`"
+limits:
+  timeout: 3m
+  turns: 20

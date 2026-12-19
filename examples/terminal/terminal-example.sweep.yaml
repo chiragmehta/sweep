@@ -1,0 +1,20 @@
+name: Interactive terminal menu check
+scope:
+  - examples/terminal/menu.mjs
+tags:
+  - example
+  - terminal
+instructions: |
+  Start `node examples/terminal/menu.mjs` in a `pty` session.
+  Wait for the menu and prompt to appear.
+  Send `1` and verify that the Status line prints.
+  Send `2` and verify that the Info line prints.
+  Send an invalid key such as `9` and verify that the menu prints an unknown-option message without crashing.
+  Send `q` and verify that the script prints `Goodbye.` and exits with code 0.
+evidence:
+  - Initial menu text showing options 1, 2, and q
+  - Output lines for options 1, 2, and invalid input
+  - Exit status 0 after sending q
+limits:
+  timeout: 3m
+  turns: 20
